@@ -493,7 +493,7 @@ export function CareersPage() {
                       <span className="text-csl-muted font-semibold">Location</span>
                       <span className="font-extrabold text-csl-text text-right flex items-center gap-1">
                         <MapPin className="w-3.5 h-3.5 text-csl-blue inline" />
-                        Chennai (OMR)
+                        Medavakkam, Chennai
                       </span>
                     </div>
 
