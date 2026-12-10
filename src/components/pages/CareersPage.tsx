@@ -16,10 +16,9 @@ import {
   ChevronDown,
   CheckCircle2,
   Clock,
-  Brain,
   BarChart3,
-  Headphones,
-  Palette
+  Video,
+  Handshake
 } from 'lucide-react';
 import { YellowBox } from '../effects/YellowBox';
 import { CareerModal } from '../sections/Careers/CareerModal';
@@ -28,15 +27,17 @@ import { CareerApplicationForm } from '../sections/Careers/CareerApplicationForm
 export interface CareerPosition {
   id: string;
   title: string;
-  category: 'Marketing' | 'Human Resources' | 'Technical' | 'Business';
-  experience: string;
-  vacancies: string;
-  vacancyCount: number;
+  category: 'Marketing' | 'Human Resources' | 'Technical' | 'Business' | 'Creative / Media';
+  experience?: string;
+  vacancies?: string;
+  vacancyCount?: number;
+  gender?: 'Male' | 'Female';
   icon: typeof Megaphone;
-  summary: string;
-  responsibilities: string[];
-  skills: string[];
-  qualifications: string[];
+  summary?: string;
+  responsibilities?: string[];
+  skills?: string[];
+  qualifications?: string[];
+  offer?: string[];
   internshipStructure?: {
     duration: string;
     stages: string[];
@@ -51,414 +52,303 @@ export const careerPositions: CareerPosition[] = [
     title: 'Full Stack Developer',
     category: 'Technical',
     experience: 'Freshers',
-    vacancies: '2 Vacancies',
-    vacancyCount: 2,
+    vacancies: '1 Opening',
+    vacancyCount: 1,
     icon: Code2,
     summary:
-      'We are looking for a passionate and motivated Full Stack Development Intern to join our development team. This internship offers hands-on experience in building modern web applications using front-end and back-end technologies. Successful candidates will have the opportunity to transition into a full-time role based on performance. The ideal candidate should have a strong foundation in web development, problem-solving skills, and a willingness to learn new technologies while working on real-world projects in a collaborative environment.',
-    opportunity:
-      'Candidates who successfully complete the internship and demonstrate strong technical skills, learning ability, teamwork, and professionalism will be offered a full-time Software Developer position.',
+      'We are looking for a passionate and motivated Full Stack Developer to join our development team. The ideal candidate should have a strong foundation in front-end and back-end development, problem-solving abilities, and an interest in building responsive and scalable web applications.',
     responsibilities: [
-      'Develop and maintain responsive web applications using modern front-end and back-end technologies.',
-      'Build reusable, scalable, and maintainable code following industry best practices.',
-      'Collaborate with designers, developers, and project managers to deliver high-quality applications.',
-      'Develop RESTful APIs and integrate third-party APIs.',
-      'Work with databases to design, develop, and optimize data storage solutions.',
-      'Debug, test, and optimize applications for maximum performance.',
-      'Participate in code reviews and team discussions.',
+      'Develop and maintain responsive web applications.',
+      'Build user-friendly front-end interfaces using HTML, CSS, JavaScript, and modern frameworks.',
+      'Develop back-end applications using Node.js and Express.js.',
+      'Design, develop, and manage databases.',
+      'Develop and integrate RESTful APIs.',
+      'Debug, test, and optimize applications.',
+      'Collaborate with designers and team members to deliver quality projects.',
     ],
     skills: [
-      'Strong knowledge of HTML5, CSS3, and JavaScript.',
-      'Experience with React.js, Angular, or Vue.js.',
-      'Knowledge of Node.js and Express.js, TypeScript.',
-      'Understanding of REST APIs and API integration.',
-      'Experience with MongoDB, MySQL, or PostgreSQL.',
+      'Strong knowledge of HTML, CSS, and JavaScript.',
+      'Familiarity with React.js, Angular, or Vue.js.',
+      'Knowledge of Node.js and Express.js.',
+      'Understanding of REST APIs and database management.',
+      'Familiarity with MongoDB, MySQL, or PostgreSQL.',
+      'Good problem-solving and analytical skills.',
     ],
     qualifications: [
-      "Bachelor's Degree in Computer Science, Information Technology, Software Engineering, or a related discipline.",
-      'Freshers are encouraged to apply.',
+      "Bachelor's degree in Computer Science, Information Technology, Software Engineering, or a related field.",
+      'Freshers with relevant projects and technical knowledge are encouraged to apply.',
     ],
-    internshipStructure: {
-      duration: '6 Months',
-      stages: [
-        'Month 1, 2: Technical Training',
-        'Month 3: Working on Live Project',
-        'Month 4: Indepth Development Tasks',
-        'Month 5: Working with Client',
-        'Month 6: Independent Project Exposure',
-      ],
-      note: 'Progression is performance-based and subject to successful completion of assigned tasks and evaluations.',
-    },
+    offer: [
+      'Opportunity to work on real-time development projects.',
+      'Practical exposure to modern technologies.',
+      'Technical learning and career development.',
+      'Collaborative and growth-oriented work environment.',
+    ],
   },
   {
-    id: 'ai-ml-engineer-developer',
-    title: 'AI/ML Engineer Developer',
-    category: 'Technical',
-    experience: 'Freshers',
-    vacancies: '2 Vacancies',
-    vacancyCount: 2,
-    icon: Brain,
-    summary:
-      'We are looking for enthusiastic and passionate Artificial Intelligence & Machine Learning (AI/ML) Engineer Interns to join our technology team. This internship provides an excellent opportunity to work on real-world AI and Machine Learning projects, gain hands-on experience with industry-standard tools, and build intelligent solutions. Successful candidates who demonstrate strong technical skills, problem-solving ability, and consistent performance will have the opportunity to transition into a full-time AI/ML Engineer role.',
-    opportunity:
-      'Candidates who successfully complete the internship and demonstrate strong technical skills, learning ability, teamwork, and professionalism will be offered a full-time AI/ML Engineer Developer position.',
-    responsibilities: [
-      'Develop, train, and evaluate Machine Learning models.',
-      'Work on Artificial Intelligence solutions for real-world business problems.',
-      'Perform data collection, cleaning, preprocessing, and feature engineering.',
-      'Build predictive models using supervised and unsupervised learning algorithms.',
-      'Implement Deep Learning models using TensorFlow or PyTorch.',
-      'Work with Natural Language Processing (NLP) and Computer Vision applications.',
-      'Develop APIs to deploy Machine Learning models.',
-    ],
-    skills: [
-      'Strong understanding of Python Programming.',
-      'Knowledge of Machine Learning algorithms.',
-      'Understanding of Data Structures and Algorithms.',
-      'Familiarity with NumPy, Pandas, Matplotlib, and Scikit-learn.',
-      'Basic knowledge of TensorFlow or PyTorch.',
-      'Understanding of Statistics and Probability.',
-      'Knowledge of SQL and database concepts.',
-    ],
-    qualifications: [
-      "Bachelor's Degree in Computer Science, Information Technology, Software Engineering, or a related discipline.",
-      'Freshers are encouraged to apply.',
-    ],
-    internshipStructure: {
-      duration: '6 Months',
-      stages: [
-        'Month 1, 2: Technical Training',
-        'Month 3: Working on Live Project',
-        'Month 4: Indepth Development Tasks',
-        'Month 5: Working with Client',
-        'Month 6: Independent Project Exposure',
-      ],
-      note: 'Progression is performance-based and subject to successful completion of assigned tasks and evaluations.',
-    },
-  },
-  {
-    id: 'ui-ux-designer-graphic-designer',
-    title: 'UI/UX Designer & Graphic Designer',
-    category: 'Technical',
-    experience: 'Freshers',
-    vacancies: '2 Vacancies',
-    vacancyCount: 2,
-    icon: Palette,
-    summary:
-      'We are looking for a creative and enthusiastic UI/UX Design Intern to join our design team. This internship provides hands-on experience in designing intuitive, user-friendly, and visually appealing digital products. You will work closely with developers, product managers, and senior designers to create engaging user experiences for web and mobile applications. Candidates who successfully complete the internship and demonstrate strong design skills, creativity, and professionalism will have the opportunity to transition into a full-time UI/UX Designer role.',
-    opportunity:
-      'Candidates who successfully complete the internship and demonstrate strong technical skills, learning ability, teamwork, and professionalism will be offered a full-time UI/UX Designer position.',
-    responsibilities: [
-      'Design intuitive and user-friendly interfaces for web and mobile applications.',
-      'Conduct user research to understand user behavior and requirements.',
-      'Create user flows, wireframes, mockups, and interactive prototypes.',
-      'Develop visually appealing UI designs following modern design principles.',
-      'Collaborate with developers to ensure accurate implementation of designs.',
-      'Improve user experience by identifying usability issues and proposing solutions.',
-    ],
-    skills: [
-      'Basic understanding of UI/UX Design Principles.',
-      'Knowledge of Figma, Adobe XD, or Sketch.',
-      'Understanding of wireframing and prototyping.',
-      'Basic knowledge of typography, color theory, and layout design.',
-      'Familiarity with responsive and mobile-first design.',
-      'Understanding of user-centered design methodologies.',
-      'Basic knowledge of HTML and CSS is an added advantage.',
-    ],
-    qualifications: [
-      "Bachelor's Degree in Computer Science, Information Technology, Design, Multimedia, Visual Communication, or a related field.",
-      'Freshers with strong design skills and a creative portfolio are encouraged to apply.',
-    ],
-    internshipStructure: {
-      duration: '6 Months',
-      stages: [
-        'Month 1, 2: Technical Training',
-        'Month 3: Working on Live Project',
-        'Month 4: Indepth Development Tasks',
-        'Month 5: Working with Client',
-        'Month 6: Independent Project Exposure',
-      ],
-      note: 'Progression is performance-based and subject to successful completion of assigned tasks and evaluations.',
-    },
-  },
-  {
-    id: 'voice-process-executive',
-    title: 'Voice Process Executive',
-    category: 'Business',
-    experience: 'Freshers',
-    vacancies: '2 Vacancies',
-    vacancyCount: 2,
-    icon: Headphones,
-    summary:
-      'We are looking for enthusiastic and customer-focused Voice Process Executives to join our team. This internship provides hands-on experience in customer interaction, communication, client support, and business operations. The ideal candidate should possess excellent verbal communication skills, a positive attitude, and a willingness to learn. Successful candidates who demonstrate outstanding communication, customer handling, and performance during the internship will have the opportunity to transition into a full-time role.',
-    opportunity:
-      'Candidates who successfully complete the internship and demonstrate strong technical skills, learning ability, teamwork, and professionalism will be offered a full-time Voice Process Executive position.',
-    responsibilities: [
-      'Design intuitive and user-friendly interfaces for web and mobile applications.',
-      'Conduct user research to understand user behavior and requirements.',
-      'Create user flows, wireframes, mockups, and interactive prototypes.',
-      'Develop visually appealing UI designs following modern design principles.',
-      'Collaborate with developers to ensure accurate implementation of designs.',
-      'Improve user experience by identifying usability issues and proposing solutions.',
-    ],
-    skills: [
-      'Handle inbound and outbound customer calls professionally.',
-      'Understand customer requirements and provide accurate information.',
-      'Resolve customer queries and concerns effectively.',
-      'Maintain high standards of customer satisfaction and service quality.',
-      'Record customer interactions and update CRM systems accurately.',
-      'Follow communication scripts and company guidelines.',
-      'Coordinate with internal teams to resolve customer issues.',
-      'Meet daily, weekly, and monthly performance targets.',
-    ],
-    qualifications: [
-      "Bachelor's Degree in Computer Science, Information Technology, Design, Multimedia, Visual Communication, or a related field.",
-      'Freshers with strong design skills and a creative portfolio are encouraged to apply.',
-    ],
-    internshipStructure: {
-      duration: '6 Months',
-      stages: [
-        'Month 1, 2: Technical Training',
-        'Month 3: Working on Live Project',
-        'Month 4: Indepth Development Tasks',
-        'Month 5: Working with Client',
-        'Month 6: Independent Project Exposure',
-      ],
-      note: 'Progression is performance-based and subject to successful completion of assigned tasks and evaluations.',
-    },
-  },
-  {
-    id: 'digital-marketing',
-    title: 'Digital Marketing',
+    id: 'digital-marketing-seo-executive',
+    title: 'Digital Marketing & SEO Executive',
     category: 'Marketing',
     experience: 'Freshers',
-    vacancies: '2 Vacancies',
-    vacancyCount: 2,
+    vacancies: '1 Opening',
+    vacancyCount: 1,
     icon: Megaphone,
     summary:
-      'We are looking for creative, enthusiastic, and self-motivated Digital Marketing Interns to join our marketing team. This internship provides hands-on experience in digital marketing strategies, social media management, SEO, paid advertising, content creation, and campaign execution. Candidates will work on live projects and gain practical exposure to modern digital marketing tools and techniques. Successful candidates who demonstrate creativity, analytical skills, and consistent performance during the internship will have the opportunity to transition into a full-time Digital Marketing Executive role.',
-    opportunity:
-      'Candidates who successfully complete the internship and demonstrate strong technical skills, learning ability, teamwork, and professionalism will be offered a full-time Voice Process Executive position.',
+      'We are looking for a creative and enthusiastic Digital Marketing & SEO Executive to strengthen our online presence and support marketing activities. The ideal candidate should have knowledge of digital marketing strategies, search engine optimization, social media management, and content development.',
     responsibilities: [
-      'Plan and execute digital marketing campaigns across multiple platforms.',
-      'Manage and optimize social media accounts (Instagram, Facebook, LinkedIn, YouTube, and X).',
-      'Create engaging content, including posts, blogs, banners, and promotional materials.',
-      'Assist in Search Engine Optimization (SEO) and Search Engine Marketing (SEM) activities.',
-      'Run and optimize paid advertising campaigns on Google Ads and Meta Ads.',
+      'Plan and execute digital marketing campaigns.',
+      'Manage company social media platforms, including Instagram, Facebook, LinkedIn, and YouTube.',
+      'Perform keyword research and implement SEO strategies.',
+      'Optimize website content to improve search engine rankings.',
+      'Monitor website traffic and campaign performance.',
+      'Work with Google Analytics and Google Search Console.',
+      'Assist in running Google Ads and Meta Ads campaigns.',
+      'Create engaging marketing content, blogs, and promotional materials.',
     ],
     skills: [
-      'Basic understanding of Digital Marketing concepts.',
-      'Knowledge of Social Media Marketing (SMM).',
-      'Basic understanding of SEO and SEM.',
+      'Basic knowledge of Digital Marketing and SEO.',
+      'Understanding of On-Page and Off-Page SEO.',
+      'Knowledge of keyword research and content optimization.',
       'Familiarity with Google Analytics and Google Search Console.',
-      'Basic knowledge of Google Ads and Meta Ads Manager.',
+      'Basic knowledge of Google Ads and Meta Ads.',
+      'Good communication, creativity, and analytical skills.',
     ],
     qualifications: [
-      'Bachelor Degree, Computer Science, Information Technology, Mass Communication, or any related field.',
-      'Freshers are encouraged to apply.',
+      "Bachelor's degree in Marketing, Business Administration, Mass Communication, Computer Science, or a related field.",
+      'Freshers with relevant knowledge or certifications are encouraged to apply.',
     ],
-    internshipStructure: {
-      duration: '6 Months',
-      stages: [
-        'Month 1, 2: Training Period',
-        'Month 3: Live Project Execution',
-        'Month 4: Advanced Campaign Tasks',
-        'Month 5: Client Strategy & Optimization',
-        'Month 6: Independent Marketing Exposure',
-      ],
-      note: 'Progression is performance-based and subject to successful completion of assigned tasks and evaluations.',
-    },
+    offer: [
+      'Hands-on experience in digital marketing.',
+      'Exposure to SEO strategies and live campaigns.',
+      'Opportunities to develop marketing skills.',
+      'Career growth in a professional environment.',
+    ],
   },
   {
-    id: 'hr-operations',
-    title: 'HR Operations',
+    id: 'video-editor',
+    title: 'Video Editor',
+    category: 'Creative / Media',
+    experience: 'Freshers',
+    vacancies: '1 Opening',
+    vacancyCount: 1,
+    icon: Video,
+    summary:
+      'We are looking for a creative and detail-oriented Video Editor to join our team. The ideal candidate should have a passion for video editing, storytelling, and creating engaging visual content for digital platforms. The candidate will work closely with the marketing and creative teams to produce high-quality videos.',
+    responsibilities: [
+      'Edit and produce engaging videos for social media and digital platforms.',
+      'Create promotional videos, reels, shorts, and marketing content.',
+      'Add transitions, effects, animations, subtitles, and background music.',
+      'Edit raw footage into professional-quality videos.',
+      'Ensure video content meets brand guidelines and project requirements.',
+      'Collaborate with the marketing team to develop creative video concepts.',
+      'Manage multiple editing projects and meet deadlines.',
+    ],
+    skills: [
+      'Knowledge of video editing software such as Adobe Premiere Pro, After Effects, or DaVinci Resolve.',
+      'Basic knowledge of motion graphics and visual effects.',
+      'Understanding of video formats, transitions, and storytelling.',
+      'Creativity and attention to detail.',
+      'Ability to create content suitable for social media platforms.',
+      'Good time-management and communication skills.',
+    ],
+    qualifications: [
+      "Bachelor's degree or diploma in Multimedia, Visual Communication, Animation, Film Making, or a related field.",
+      'Freshers with a strong editing portfolio are encouraged to apply.',
+    ],
+    offer: [
+      'Opportunity to work on creative projects.',
+      'Exposure to professional video production.',
+      'Opportunities to improve editing and creative skills.',
+      'Career development in a creative work environment.',
+    ],
+  },
+  {
+    id: 'business-process-analyst',
+    title: 'Business Process Analyst',
+    category: 'Business',
+    gender: 'Female',
+    icon: Briefcase,
+  },
+  {
+    id: 'growth-manager',
+    title: 'Growth Manager',
+    category: 'Business',
+    experience: 'Freshers',
+    vacancies: '3 Openings',
+    vacancyCount: 3,
+    gender: 'Male',
+    icon: Briefcase,
+    summary:
+      'We are looking for motivated and result-oriented Growth Managers to drive business growth, identify new opportunities, and support customer acquisition strategies. The ideal candidate should have strong communication, strategic thinking, and business development skills.',
+    responsibilities: [
+      'Identify new business opportunities and potential growth areas.',
+      'Develop and implement strategies to increase customer acquisition.',
+      'Build and maintain strong relationships with clients and business partners.',
+      'Conduct market research and competitor analysis.',
+      'Identify opportunities to improve business performance and revenue.',
+      'Coordinate with marketing, sales, and other internal teams.',
+      'Track growth performance and prepare regular reports.',
+      'Support business expansion and partnership activities.',
+    ],
+    skills: [
+      'Strong communication and interpersonal skills.',
+      'Knowledge of business development and marketing strategies.',
+      'Good negotiation and presentation skills.',
+      'Analytical and problem-solving abilities.',
+      'Ability to identify business opportunities.',
+      'Strong planning, coordination, and time-management skills.',
+      'Basic knowledge of MS Excel and PowerPoint.',
+    ],
+    qualifications: [
+      "Bachelor's degree in Business Administration, Marketing, Commerce, Management, or a related field.",
+      'MBA in Marketing or Business Management is an added advantage.',
+      'Freshers with strong communication and business development skills are encouraged to apply.',
+    ],
+    offer: [
+      'Exposure to business development and growth strategies.',
+      'Opportunities to work with clients and business partners.',
+      'Professional development and career growth.',
+      'A performance-driven work environment.',
+    ],
+  },
+  {
+    id: 'talent-acquisition-executive',
+    title: 'Talent Acquisition Executive',
     category: 'Human Resources',
     experience: 'Freshers',
-    vacancies: '2 Vacancies',
-    vacancyCount: 2,
+    vacancies: '1 Opening',
+    vacancyCount: 1,
+    gender: 'Female',
     icon: Users,
     summary:
-      'We are looking for an organized and proactive HR Operations professional/intern to support day-to-day HR activities, employee coordination, recruitment support, documentation, and HR administration. The ideal candidate should have good communication skills, attention to detail, and a strong interest in building a career in Human Resources.',
-    opportunity:
-      'Candidates who successfully complete the internship and demonstrate strong technical skills, learning ability, teamwork, and professionalism will be offered a full-time Voice Process Executive position.',
+      "We are looking for an enthusiastic and organized Talent Acquisition Executive to manage recruitment activities and support the company's hiring requirements. The ideal candidate should have good communication skills, strong coordination abilities, and an interest in recruitment and talent management.",
     responsibilities: [
-      'Support day-to-day HR operations and employee coordination.',
-      'Assist with recruitment coordination and interview scheduling.',
-      'Coordinate employee onboarding and joining formalities.',
-      'Maintain employee records, attendance, and leave details.',
-      'Prepare and maintain HR documents and employee records.',
-      'Coordinate HR communication with employees and internal teams.',
-      'Assist in implementing HR policies and processes.',
-      'Support employee engagement and internal HR activities.',
-      'Prepare basic HR reports and documentation.',
-      'Maintain confidentiality of employee information.',
+      'Handle end-to-end recruitment activities.',
+      'Source candidates through LinkedIn, job portals, and other recruitment platforms.',
+      'Screen resumes and shortlist suitable candidates.',
+      'Contact candidates and explain job opportunities.',
+      'Coordinate and schedule interviews with candidates and hiring managers.',
+      'Follow up with candidates throughout the recruitment process.',
+      'Maintain candidate databases and recruitment trackers.',
+      'Coordinate with colleges and placement officers for campus recruitment.',
+      'Prepare recruitment reports and provide regular hiring updates.',
     ],
     skills: [
-      'Basic understanding of HR Operations concepts.',
       'Good verbal and written communication skills.',
-      'Strong coordination and organizational skills.',
-      'Basic knowledge of HR processes.',
-      'Proficiency in MS Office / Google Workspace.',
-      'Good documentation and record-keeping skills.',
-      'Attention to detail and time management.',
-      'Professional attitude and willingness to learn.',
+      'Basic knowledge of recruitment and talent acquisition processes.',
+      'Familiarity with LinkedIn and job portals.',
+      'Strong candidate sourcing and coordination skills.',
+      'Good organizational and time-management abilities.',
+      'Basic knowledge of MS Excel, Word, and Google Workspace.',
+      'Professional attitude and ability to handle multiple recruitment activities.',
     ],
     qualifications: [
-      "Master's degree in Human Resources, Business Administration, Management, or a related field.",
-      'Freshers and candidates with HR internship experience are encouraged to apply.',
+      "Bachelor's degree in Human Resources, Business Administration, Commerce, or a related field.",
+      'MBA in Human Resource Management is an added advantage.',
+      'Freshers with good communication and interpersonal skills are encouraged to apply.',
     ],
-    internshipStructure: {
-      duration: '6 Months',
-      stages: [
-        'Month 1, 2: Technical Training',
-        'Month 3: Live Project Operations',
-        'Month 4: Indepth HR Tasks',
-        'Month 5: Employee & Team Coordination',
-        'Month 6: Independent HR Operations Exposure',
-      ],
-      note: 'Progression is performance-based and subject to successful completion of assigned tasks and evaluations.',
-    },
-  },
-  {
-    id: 'python-college-trainer-dev',
-    title: 'Python College Trainer & Dev',
-    category: 'Technical',
-    experience: 'Freshers',
-    vacancies: '2 Vacancies',
-    vacancyCount: 2,
-    icon: Code2,
-    summary:
-      'We are looking for an analytical and detail-oriented Data Analyst Intern to support data collection, analysis, reporting, and business insights. The ideal candidate should have strong analytical thinking, basic technical knowledge, and an interest in using data to support business decisions.',
-    opportunity:
-      'Candidates who successfully complete the internship and demonstrate strong technical skills, learning ability, teamwork, and professionalism will be offered a full-time Voice Process Executive position.',
-    responsibilities: [
-      'Collect, clean, and analyze data.',
-      'Identify trends, patterns, and insights.',
-      'Prepare reports and dashboards.',
-      'Create data visualizations.',
-      'Validate and maintain data accuracy.',
-      'Support data-driven business decisions.',
-      'Work with teams on data requirements.',
+    offer: [
+      'Practical exposure to end-to-end recruitment.',
+      'Opportunity to develop HR and talent acquisition skills.',
+      'Professional learning and career development.',
+      'Supportive and collaborative work environment.',
     ],
-    skills: [
-      'Basic understanding of Data Analyst concepts.',
-      'Analytical and problem-solving skills.',
-      'Basic knowledge of Python, SQL & Excel.',
-      'Familiarity with Power BI/Tableau.',
-      'Data visualization and reporting skills.',
-      'Good communication and attention to detail.',
-    ],
-    qualifications: [
-      "Bachelor's degree in Computer Science, IT, Statistics, Mathematics, Data Science, or related fields.",
-      'Freshers with relevant projects or internship experience are encouraged to apply.',
-    ],
-    internshipStructure: {
-      duration: '6 Months',
-      stages: [
-        'Month 1, 2: Technical Training',
-        'Month 3: Working on Live Project',
-        'Month 4: Indepth Development Tasks',
-        'Month 5: Working with Client',
-        'Month 6: Independent Project Exposure',
-      ],
-      note: 'Progression is performance-based and subject to successful completion of assigned tasks and evaluations.',
-    },
-  },
-  {
-    id: 'data-analyst',
-    title: 'Data Analyst',
-    category: 'Technical',
-    experience: 'Freshers',
-    vacancies: '2 Vacancies',
-    vacancyCount: 2,
-    icon: BarChart3,
-    summary:
-      'We are looking for an analytical and detail-oriented Data Analyst Intern to support data collection, analysis, reporting, and business insights. The ideal candidate should have strong analytical thinking, basic technical knowledge, and an interest in using data to support business decisions.',
-    opportunity:
-      'Candidates who successfully complete the internship and demonstrate strong technical skills, learning ability, teamwork, and professionalism will be offered a full-time Voice Process Executive position.',
-    responsibilities: [
-      'Collect, clean, and analyze data.',
-      'Identify trends, patterns, and insights.',
-      'Prepare reports and dashboards.',
-      'Create data visualizations.',
-      'Validate and maintain data accuracy.',
-      'Support data-driven business decisions.',
-      'Work with teams on data requirements.',
-    ],
-    skills: [
-      'Basic understanding of Data Analyst concepts.',
-      'Analytical and problem-solving skills.',
-      'Basic knowledge of Python, SQL & Excel.',
-      'Familiarity with Power BI/Tableau.',
-      'Data visualization and reporting skills.',
-      'Good communication and attention to detail.',
-    ],
-    qualifications: [
-      "Bachelor's degree in Computer Science, IT, Statistics, Mathematics, Data Science, or related fields.",
-      'Freshers with relevant projects or internship experience are encouraged to apply.',
-    ],
-    internshipStructure: {
-      duration: '6 Months',
-      stages: [
-        'Month 1, 2: Technical Training',
-        'Month 3: Working on Live Project',
-        'Month 4: Indepth Development Tasks',
-        'Month 5: Working with Client',
-        'Month 6: Independent Project Exposure',
-      ],
-      note: 'Progression is performance-based and subject to successful completion of assigned tasks and evaluations.',
-    },
   },
   {
     id: 'business-analyst',
     title: 'Business Analyst',
     category: 'Business',
     experience: 'Freshers',
-    vacancies: '2 Vacancies',
-    vacancyCount: 2,
-    icon: Briefcase,
+    vacancies: '6 Openings',
+    vacancyCount: 6,
+    gender: 'Female',
+    icon: BarChart3,
     summary:
-      'We are looking for a Business Analyst who can analyse business requirements, translate them into actionable insights, and help teams improve processes and deliver better outcomes.',
-    opportunity:
-      'Candidates who successfully complete the internship and demonstrate strong technical skills, learning ability, teamwork, and professionalism will be offered a full-time Voice Process Executive position.',
+      'We are looking for analytical and detail-oriented Business Analysts to understand business requirements, analyze processes, and support effective business decisions. The ideal candidate should have strong analytical thinking, communication skills, and the ability to work with different teams.',
     responsibilities: [
-      'Gather and analyse business requirements.',
-      'Analyse existing business processes and identify areas for improvement.',
-      'Prepare functional documentation and business requirement documents.',
-      'Collaborate with technical and product teams.',
-      'Perform data analysis and prepare reports.',
-      'Support project planning, coordination, and delivery.',
+      'Gather and analyze business requirements.',
+      'Understand client needs and translate them into actionable requirements.',
+      'Analyze existing business processes and identify improvement opportunities.',
+      'Prepare business requirement documents and reports.',
+      'Perform data analysis and interpret business information.',
+      'Coordinate with technical, marketing, and business teams.',
+      'Support project planning, execution, and monitoring.',
+      'Prepare presentations and maintain project documentation.',
+      'Track project progress and communicate updates to stakeholders.',
     ],
     skills: [
-      'Advanced Microsoft Excel.',
-      'Data analysis and interpretation.',
-      'Business requirement documentation.',
-      'Strong analytical and problem-solving abilities.',
-      'Good communication and teamwork skills.',
+      'Strong analytical and problem-solving skills.',
+      'Knowledge of Microsoft Excel and PowerPoint.',
+      'Good documentation and report-writing skills.',
+      'Strong verbal and written communication.',
+      'Ability to understand business requirements.',
+      'Knowledge of data analysis and interpretation.',
+      'Good teamwork and coordination skills.',
+      'Basic knowledge of SQL or Power BI is an added advantage.',
     ],
     qualifications: [
-      "Bachelor's degree in Computer Science, IT or related fields.",
-      'Freshers with relevant projects or internship experience are encouraged to apply.',
+      "Bachelor's degree in Business Administration, Commerce, Computer Science, Information Technology, Management, or a related field.",
+      'MBA or relevant business analytics certification is an added advantage.',
+      'Freshers with relevant academic projects or internship experience are encouraged to apply.',
     ],
-    internshipStructure: {
-      duration: '6 Months',
-      stages: [
-        'Month 1, 2: Technical Training',
-        'Month 3: Live Project Analysis',
-        'Month 4: Advanced Process Tasks',
-        'Month 5: Client & Stakeholder Work',
-        'Month 6: Independent Project Exposure',
-      ],
-      note: 'Progression is performance-based and subject to successful completion of assigned tasks and evaluations.',
-    },
+    offer: [
+      'Exposure to real-time business projects.',
+      'Opportunity to develop analytical and business skills.',
+      'Professional training and learning opportunities.',
+      'Career growth in a collaborative work environment.',
+    ],
+  },
+  {
+    id: 'corporate-relation-executive',
+    title: 'Corporate Relation Executive',
+    category: 'Business',
+    experience: 'Freshers',
+    vacancies: '1 Opening',
+    vacancyCount: 1,
+    gender: 'Male',
+    icon: Handshake,
+    summary:
+      'We are looking for a confident and relationship-oriented Corporate Relations Executive to build and maintain relationships with corporate organizations, educational institutions, and business partners. The ideal candidate should have excellent communication, networking, and coordination skills.',
+    responsibilities: [
+      'Build and maintain relationships with corporate organizations and institutions.',
+      'Identify potential business partners and collaboration opportunities.',
+      'Coordinate meetings, presentations, and corporate visits.',
+      'Communicate with company representatives and external stakeholders.',
+      'Develop and maintain professional relationships with clients and partners.',
+      'Support business development and partnership initiatives.',
+      'Coordinate corporate events, meetings, and networking activities.',
+      'Maintain records of corporate contacts and partnership activities.',
+      'Prepare regular activity reports and follow up on business opportunities.',
+    ],
+    skills: [
+      'Excellent verbal and written communication skills.',
+      'Strong interpersonal and relationship-building abilities.',
+      'Good presentation and negotiation skills.',
+      'Knowledge of business development and corporate communication.',
+      'Strong networking and coordination skills.',
+      'Professional attitude and confidence in interacting with external stakeholders.',
+      'Basic knowledge of MS Office and Google Workspace.',
+    ],
+    qualifications: [
+      "Bachelor's degree in Business Administration, Commerce, Marketing, Management, or a related field.",
+      'MBA in Marketing or Business Administration is an added advantage.',
+      'Freshers with excellent communication and networking skills are encouraged to apply.',
+    ],
+    offer: [
+      'Opportunity to interact with corporate organizations.',
+      'Exposure to business development and partnership management.',
+      'Professional networking opportunities.',
+      'Career development in corporate relations.',
+    ],
   },
 ];
 
 const categoryTabs = [
   'All Roles',
-  'Marketing',
-  'Human Resources',
   'Technical',
+  'Marketing',
+  'Creative / Media',
+  'Human Resources',
   'Business',
 ] as const;
 
@@ -501,7 +391,7 @@ export function CareersPage() {
   }));
 
   // Total openings count
-  const totalOpenings = careerPositions.reduce((acc, curr) => acc + curr.vacancyCount, 0);
+  const totalOpenings = careerPositions.reduce((acc, curr) => acc + (curr.vacancyCount ?? 0), 0);
 
   return (
     <div className="relative w-full min-h-screen bg-csl-bg overflow-x-hidden">
@@ -733,19 +623,37 @@ export function CareersPage() {
                           </div>
                         </div>
 
-                        {/* Col 3: Experience */}
-                        <div className="col-span-3">
-                          <span className="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold bg-[#F4EFE6] text-csl-text border border-csl-gold/20 max-w-full truncate">
-                            {pos.experience}
-                          </span>
+                        {/* Col 3: Experience / Gender */}
+                        <div className="col-span-3 flex flex-wrap items-center gap-1.5">
+                          {pos.experience && (
+                            <span className="inline-flex items-center px-3 py-1 rounded-lg text-xs font-bold bg-[#F4EFE6] text-csl-text border border-csl-gold/20 max-w-full truncate">
+                              {pos.experience}
+                            </span>
+                          )}
+                          {pos.gender && (
+                            <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-csl-blue/10 text-csl-blue border border-csl-blue/20 whitespace-nowrap">
+                              {pos.gender}
+                            </span>
+                          )}
+                          {!pos.experience && !pos.gender && (
+                            <span className="text-xs font-medium text-csl-muted">
+                              Not specified
+                            </span>
+                          )}
                         </div>
 
                         {/* Col 2: Openings / Vacancies */}
                         <div className="col-span-2 text-center">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                            {pos.vacancies}
-                          </span>
+                          {pos.vacancies ? (
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                              {pos.vacancies}
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-csl-bg text-csl-muted border border-csl-gold/20 whitespace-nowrap">
+                              Not specified
+                            </span>
+                          )}
                         </div>
 
                         {/* Col 2: Actions (Details & Apply Now) */}
@@ -784,20 +692,37 @@ export function CareersPage() {
                           </div>
                         </div>
 
-                        <span className="inline-flex items-center gap-1 md:gap-1.5 px-2.5 md:px-3 py-1 rounded-full text-[11px] md:text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                          {pos.vacancies}
-                        </span>
+                        {pos.vacancies ? (
+                          <span className="inline-flex items-center gap-1 md:gap-1.5 px-2.5 md:px-3 py-1 rounded-full text-[11px] md:text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            {pos.vacancies}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center px-2.5 md:px-3 py-1 rounded-full text-[11px] md:text-xs font-semibold bg-csl-bg text-csl-muted border border-csl-gold/20 shrink-0">
+                            Not specified
+                          </span>
+                        )}
                       </div>
 
-                      <div className="flex items-center justify-between bg-[#FAF7F2] p-2.5 md:p-3 rounded-xl border border-csl-gold/20 text-xs md:text-sm">
-                        <span className="text-csl-muted font-bold uppercase tracking-wider text-[10px] md:text-xs">
-                          Experience / Eligibility
-                        </span>
-                        <span className="font-extrabold text-csl-text">
-                          {pos.experience}
-                        </span>
-                      </div>
+                      {(pos.experience || pos.gender) && (
+                        <div className="flex items-center justify-between bg-[#FAF7F2] p-2.5 md:p-3 rounded-xl border border-csl-gold/20 text-xs md:text-sm gap-2">
+                          <span className="text-csl-muted font-bold uppercase tracking-wider text-[10px] md:text-xs">
+                            Experience / Eligibility
+                          </span>
+                          <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                            {pos.experience && (
+                              <span className="font-extrabold text-csl-text">
+                                {pos.experience}
+                              </span>
+                            )}
+                            {pos.gender && (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-csl-blue/10 text-csl-blue border border-csl-blue/20">
+                                {pos.gender}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      )}
 
                       <div className="grid grid-cols-2 gap-2.5 pt-1">
                         <button
@@ -831,15 +756,26 @@ export function CareersPage() {
                           className="overflow-hidden"
                         >
                           <div className="mt-5 pt-5 border-t border-csl-gold/25 bg-[#FCFAF6] rounded-2xl p-5 sm:p-7 flex flex-col gap-6">
+                            {!pos.summary &&
+                              (!pos.responsibilities || pos.responsibilities.length === 0) &&
+                              (!pos.skills || pos.skills.length === 0) &&
+                              (!pos.qualifications || pos.qualifications.length === 0) && (
+                                <p className="text-xs sm:text-sm text-csl-muted font-medium leading-relaxed">
+                                  Detailed job description is not specified for this position. Please apply or contact our HR team for more information.
+                                </p>
+                              )}
+
                             {/* Job Summary */}
-                            <div>
-                              <span className="text-xs font-bold text-csl-blue uppercase tracking-wider block mb-1.5">
-                                Job Summary
-                              </span>
-                              <p className="text-xs sm:text-sm text-csl-text font-medium leading-relaxed">
-                                {pos.summary}
-                              </p>
-                            </div>
+                            {pos.summary && (
+                              <div>
+                                <span className="text-xs font-bold text-csl-blue uppercase tracking-wider block mb-1.5">
+                                  About the Role
+                                </span>
+                                <p className="text-xs sm:text-sm text-csl-text font-medium leading-relaxed">
+                                  {pos.summary}
+                                </p>
+                              </div>
+                            )}
 
                             {/* Full-time Opportunity Callout if present */}
                             {pos.opportunity && (
@@ -853,84 +789,111 @@ export function CareersPage() {
                             )}
 
                             {/* Key Responsibilities */}
-                            <div>
-                              <span className="text-xs font-bold text-csl-text uppercase tracking-wider block mb-2.5">
-                                Key Responsibilities
-                              </span>
-                              <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs sm:text-sm text-csl-muted font-medium">
-                                {pos.responsibilities.map((resp, rIdx) => (
-                                  <li key={rIdx} className="flex items-start gap-2">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-csl-blue mt-1.5 shrink-0" />
-                                    <span className="leading-relaxed text-csl-text/90">{resp}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-
-                            {/* Required Skills */}
-                            <div>
-                              <span className="text-xs font-bold text-csl-text uppercase tracking-wider block mb-2.5">
-                                Required Skills
-                              </span>
-                              <div className="flex flex-wrap gap-2">
-                                {pos.skills.map((skill, sIdx) => (
-                                  <span
-                                    key={sIdx}
-                                    className="px-3 py-1.5 rounded-xl bg-white border border-csl-gold/30 text-xs font-bold text-csl-text shadow-2xs"
-                                  >
-                                    {skill}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-
-                            {/* Qualifications & Structure */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-csl-gold/20">
-                              {/* Qualifications */}
+                            {pos.responsibilities && pos.responsibilities.length > 0 && (
                               <div>
-                                <span className="text-xs font-bold text-csl-text uppercase tracking-wider block mb-1.5">
-                                  Qualifications
+                                <span className="text-xs font-bold text-csl-text uppercase tracking-wider block mb-2.5">
+                                  Key Responsibilities
                                 </span>
-                                <ul className="flex flex-col gap-1.5 text-xs sm:text-sm text-csl-muted font-medium">
-                                  {pos.qualifications.map((qual, qIdx) => (
-                                    <li key={qIdx} className="flex items-start gap-2">
-                                      <GraduationCap className="w-4 h-4 text-csl-blue shrink-0 mt-0.5" />
-                                      <span className="leading-snug text-csl-text/90">{qual}</span>
+                                <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs sm:text-sm text-csl-muted font-medium">
+                                  {pos.responsibilities.map((resp, rIdx) => (
+                                    <li key={rIdx} className="flex items-start gap-2">
+                                      <span className="w-1.5 h-1.5 rounded-full bg-csl-blue mt-1.5 shrink-0" />
+                                      <span className="leading-relaxed text-csl-text/90">{resp}</span>
                                     </li>
                                   ))}
                                 </ul>
                               </div>
+                            )}
 
-                              {/* Internship Structure */}
-                              {pos.internshipStructure && (
-                                <div>
-                                  <span className="text-xs font-bold text-csl-text uppercase tracking-wider block mb-1.5">
-                                    Internship Structure
-                                  </span>
-                                  <div className="flex flex-col gap-2 text-xs sm:text-sm text-csl-muted font-medium">
-                                    <div className="flex items-center gap-2">
-                                      <Clock className="w-4 h-4 text-csl-gold shrink-0" />
-                                      <span className="text-csl-text/90">
-                                        <strong className="text-csl-text">Duration:</strong> {pos.internshipStructure.duration}
-                                      </span>
-                                    </div>
-                                    {pos.internshipStructure.stages && pos.internshipStructure.stages.length > 0 && (
-                                      <ul className="flex flex-col gap-1 pl-6 list-disc list-outside text-csl-text/85 text-xs sm:text-[13px]">
-                                        {pos.internshipStructure.stages.map((stage, stIdx) => (
-                                          <li key={stIdx}>{stage}</li>
-                                        ))}
-                                      </ul>
-                                    )}
-                                    {pos.internshipStructure.note && (
-                                      <p className="text-[11px] sm:text-xs text-csl-muted italic pt-1">
-                                        <strong className="text-csl-text not-italic font-bold">Note: </strong>
-                                        {pos.internshipStructure.note}
-                                      </p>
-                                    )}
-                                  </div>
+                            {/* Required Skills */}
+                            {pos.skills && pos.skills.length > 0 && (
+                              <div>
+                                <span className="text-xs font-bold text-csl-text uppercase tracking-wider block mb-2.5">
+                                  Required Skills
+                                </span>
+                                <div className="flex flex-wrap gap-2">
+                                  {pos.skills.map((skill, sIdx) => (
+                                    <span
+                                      key={sIdx}
+                                      className="px-3 py-1.5 rounded-xl bg-white border border-csl-gold/30 text-xs font-bold text-csl-text shadow-2xs"
+                                    >
+                                      {skill}
+                                    </span>
+                                  ))}
                                 </div>
-                              )}
-                            </div>
+                              </div>
+                            )}
+
+                            {/* Qualifications, What We Offer & Structure */}
+                            {((pos.qualifications && pos.qualifications.length > 0) ||
+                              (pos.offer && pos.offer.length > 0) ||
+                              pos.internshipStructure) && (
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-csl-gold/20">
+                                {/* Qualifications */}
+                                {pos.qualifications && pos.qualifications.length > 0 && (
+                                  <div>
+                                    <span className="text-xs font-bold text-csl-text uppercase tracking-wider block mb-1.5">
+                                      Educational Qualifications
+                                    </span>
+                                    <ul className="flex flex-col gap-1.5 text-xs sm:text-sm text-csl-muted font-medium">
+                                      {pos.qualifications.map((qual, qIdx) => (
+                                        <li key={qIdx} className="flex items-start gap-2">
+                                          <GraduationCap className="w-4 h-4 text-csl-blue shrink-0 mt-0.5" />
+                                          <span className="leading-snug text-csl-text/90">{qual}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                )}
+
+                                {/* What We Offer */}
+                                {pos.offer && pos.offer.length > 0 && (
+                                  <div>
+                                    <span className="text-xs font-bold text-csl-text uppercase tracking-wider block mb-1.5">
+                                      What We Offer
+                                    </span>
+                                    <ul className="flex flex-col gap-1.5 text-xs sm:text-sm text-csl-muted font-medium">
+                                      {pos.offer.map((item, oIdx) => (
+                                        <li key={oIdx} className="flex items-start gap-2">
+                                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                                          <span className="leading-snug text-csl-text/90">{item}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                )}
+
+                                {/* Internship Structure */}
+                                {pos.internshipStructure && (
+                                  <div>
+                                    <span className="text-xs font-bold text-csl-text uppercase tracking-wider block mb-1.5">
+                                      Internship Structure
+                                    </span>
+                                    <div className="flex flex-col gap-2 text-xs sm:text-sm text-csl-muted font-medium">
+                                      <div className="flex items-center gap-2">
+                                        <Clock className="w-4 h-4 text-csl-gold shrink-0" />
+                                        <span className="text-csl-text/90">
+                                          <strong className="text-csl-text">Duration:</strong> {pos.internshipStructure.duration}
+                                        </span>
+                                      </div>
+                                      {pos.internshipStructure.stages && pos.internshipStructure.stages.length > 0 && (
+                                        <ul className="flex flex-col gap-1 pl-6 list-disc list-outside text-csl-text/85 text-xs sm:text-[13px]">
+                                          {pos.internshipStructure.stages.map((stage, stIdx) => (
+                                            <li key={stIdx}>{stage}</li>
+                                          ))}
+                                        </ul>
+                                      )}
+                                      {pos.internshipStructure.note && (
+                                        <p className="text-[11px] sm:text-xs text-csl-muted italic pt-1">
+                                          <strong className="text-csl-text not-italic font-bold">Note: </strong>
+                                          {pos.internshipStructure.note}
+                                        </p>
+                                      )}
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            )}
 
                             {/* Bottom Apply Bar in expanded view */}
                             <div className="flex items-center justify-between pt-3 border-t border-csl-gold/20 flex-wrap gap-3">
