@@ -1044,6 +1044,13 @@ export function CareersPage() {
                     </h4>
                     <div className="flex flex-col gap-1 text-xs sm:text-sm font-semibold text-csl-text">
                       <a
+                        href="mailto:careers@creatorspacelab.org.in"
+                        className="text-xs sm:text-[12.5px] lg:text-[11.5px] xl:text-sm font-semibold text-csl-text hover:text-csl-blue transition-colors [overflow-wrap:anywhere] leading-snug"
+                      >
+                        careers@creatorspacelab.org.in
+                      </a>
+                                          
+                      <a
                         href="mailto:hr@creatorspacelab.org.in"
                         className="hover:text-csl-blue transition-colors break-words"
                       >

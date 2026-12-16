@@ -280,6 +280,14 @@ export function Footer() {
                     >
                       hr@creatorspacelab.org.in
                     </a>
+
+                    <a
+                      href="mailto:careers@creatorspacelab.org.in"
+                      className="text-xs sm:text-[12.5px] lg:text-[11.5px] xl:text-sm font-semibold text-csl-text hover:text-csl-blue transition-colors [overflow-wrap:anywhere] leading-snug"
+                    >
+                      careers@creatorspacelab.org.in
+                    </a>
+                    
                   </div>
                 </div>
               </div>

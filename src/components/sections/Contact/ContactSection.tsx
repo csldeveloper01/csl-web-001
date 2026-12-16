@@ -632,6 +632,14 @@
                   >
                     hr@creatorspacelab.org.in
                   </a>
+
+                  <a
+                    href="mailto:careers@creatorspacelab.org.in"
+                    className="text-xs sm:text-sm md:text-base font-bold text-csl-text hover:underline break-all"
+                  >
+                    careers@creatorspacelab.org.in
+                  </a>
+                  
                 </div>
 
               </div>
