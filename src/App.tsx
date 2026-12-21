@@ -14,6 +14,7 @@ import { preloadHomeAssets } from './lib/preloadHomeAssets';
 import { preloadPageAssets } from './lib/preloadPageAssets';
 import { LoadingIndicator } from './components/ui/LoadingIndicator';
 import { FloatingWhatsApp } from './components/ui/FloatingWhatsApp';
+import { Snowfall } from './components/effects/Snowfall';
 
 // Code-split standalone secondary pages so they do NOT bloat the initial Home bundle
 const WorkshopsPage = lazy(() => import('./components/pages/WorkshopsPage').then(m => ({ default: m.WorkshopsPage })));
@@ -168,8 +169,11 @@ export function App() {
       {/* Persistent Sticky Navbar — only visible when intro is fading or completed */}
       {(!showIntro || introFading) && <Navbar />}
 
+      {/* Subtle seasonal snowfall behind interactive content */}
+      {(!showIntro || introFading) && <Snowfall />}
+
       {/* Main Page Render Area */}
-      <div className={`transition-opacity duration-300 ease-out ${isNavigating ? 'opacity-0' : 'opacity-100'}`}>
+      <div className={`relative z-10 transition-opacity duration-300 ease-out ${isNavigating ? 'opacity-0' : 'opacity-100'}`}>
         <Suspense
           fallback={
             <div className="min-h-[60vh] flex items-center justify-center">

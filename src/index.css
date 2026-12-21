@@ -98,6 +98,38 @@ button {
   display: none !important;
 }
 
+/* Subtle Christmas Snowfall */
+@keyframes csl-snow-fall {
+  0% {
+    transform: translate3d(0, -12px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 16px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 16px) * -0.4), 105vh, 0);
+  }
+}
+
+.csl-snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  will-change: transform;
+  animation-name: csl-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csl-snowfall {
+    display: none;
+  }
+  .csl-snowflake {
+    animation: none;
+  }
+}
+
 .section-eyebrow {
   display: flex;
   align-items: center;
