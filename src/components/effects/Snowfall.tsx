@@ -42,7 +42,7 @@ const SNOWFLAKES: SnowflakeConfig[] = [
 export function Snowfall() {
   return (
     <div
-      className="csl-snowfall fixed inset-0 z-0 pointer-events-none overflow-hidden select-none"
+      className="csl-snowfall fixed inset-0 z-30 pointer-events-none overflow-hidden select-none"
       aria-hidden="true"
     >
       {SNOWFLAKES.map((flake) => (
@@ -58,11 +58,11 @@ export function Snowfall() {
               animationDuration: `${flake.duration}s`,
               animationDelay: `${flake.delay}s`,
               '--snow-drift': `${flake.drift}px`,
-              backgroundColor: flake.tone === 'ice' ? 'rgba(219, 234, 254, 0.92)' : 'rgba(255, 255, 255, 0.95)',
+              backgroundColor: flake.tone === 'ice' ? 'rgba(147, 197, 253, 0.85)' : 'rgba(255, 255, 255, 0.95)',
               boxShadow:
                 flake.tone === 'ice'
-                  ? '0 0 6px rgba(147, 197, 253, 0.45)'
-                  : '0 0 5px rgba(20, 85, 184, 0.16)',
+                  ? '0 0 6px rgba(59, 130, 246, 0.45)'
+                  : '0 0 6px rgba(20, 85, 184, 0.3)',
             } as React.CSSProperties
           }
         />
